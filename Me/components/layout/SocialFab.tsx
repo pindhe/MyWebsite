@@ -8,7 +8,12 @@ import { cn } from "@/lib/utils";
 const links = [
   { icon: Github, href: siteConfig.github, label: "GitHub", className: "from-slate-700 to-slate-900" },
   { icon: MessageCircle, href: siteConfig.whatsapp, label: "WhatsApp", className: "from-green-500 to-green-700" },
-  { icon: Linkedin, href: siteConfig.linkedin, label: "LinkedIn", className: "from-blue-600 to-blue-800" },
+  {
+  icon: Linkedin,
+  href: "https://www.linkedin.com/in/mr-nour-h-nour-437b9144a/",
+  label: "LinkedIn",
+  className: "from-blue-600 to-blue-800"
+},
   { icon: Mail, href: `mailto:${siteConfig.email}`, label: "Email", className: "from-purple to-purple-bright" },
 ];
 
