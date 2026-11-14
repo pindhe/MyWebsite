@@ -45,7 +45,12 @@ const contactMethods = [
 
 const socials = [
   { icon: Github, href: siteConfig.github, label: "GitHub", color: "hover:text-purple-light" },
-  { icon: Linkedin, href: siteConfig.linkedin, label: "LinkedIn", color: "hover:text-blue-400" },
+  {
+  icon: Linkedin,
+  href: "https://www.linkedin.com/in/mr-nour-h-nour-437b9144a/",
+  label: "LinkedIn",
+  color: "hover:text-blue-400"
+},
   { icon: MessageCircle, href: siteConfig.whatsapp, label: "WhatsApp", color: "hover:text-green-400" },
   { icon: Mail, href: `mailto:${siteConfig.email}`, label: "Email", color: "hover:text-purple-light" },
 ];
