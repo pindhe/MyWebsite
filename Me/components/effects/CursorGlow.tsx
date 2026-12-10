@@ -35,7 +35,7 @@ export function CursorGlow() {
       className="pointer-events-none fixed z-[9999] h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[80px]"
       style={{
         background:
-          theme === "dark" ? "rgba(124, 58, 237, 0.12)" : "rgba(109, 40, 217, 0.08)",
+          theme === "dark" ? "rgba(242, 202, 70, 0.08)" : "rgba(242, 202, 70, 0.12)",
       }}
       animate={{ left: pos.x, top: pos.y }}
       transition={{ type: "spring", damping: 30, stiffness: 200, mass: 0.5 }}

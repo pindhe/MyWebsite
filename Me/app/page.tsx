@@ -14,6 +14,9 @@ import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
 import { Services } from "@/components/sections/Services";
+import { getJoinCount } from "@/lib/joins-store";
+
+export const revalidate = 0;
 
 const Gallery = dynamic(
   () => import("@/components/sections/Gallery").then((m) => ({ default: m.Gallery })),
@@ -32,7 +35,9 @@ const Contact = dynamic(
   { loading: () => <div id="contact" className="section-padding" aria-hidden /> }
 );
 
-export default function HomePage() {
+export default async function HomePage() {
+  const initialJoinCount = await getJoinCount().catch(() => 22);
+
   return (
     <>
       <PageLoader />
@@ -43,7 +48,7 @@ export default function HomePage() {
       <HireFlight />
       <Navbar />
       <main>
-        <Hero />
+        <Hero initialJoinCount={initialJoinCount} />
         <About />
         <Skills />
         <Projects />

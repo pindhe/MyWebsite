@@ -55,9 +55,6 @@ export function About() {
 
   return (
     <section id="about" className="section-padding section-alt relative overflow-hidden">
-      <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-purple/10 blur-[100px]" />
-      <div className="pointer-events-none absolute -right-24 bottom-10 h-64 w-64 rounded-full bg-blue-500/10 blur-[90px]" />
-
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           tag="About Me"
@@ -70,11 +67,11 @@ export function About() {
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4"
           >
             <GlassCard className="overflow-hidden !p-0" animate={false}>
-              <div className="relative aspect-[4/5] w-full sm:aspect-[3/4] lg:h-80 lg:aspect-auto">
+              <div className="relative aspect-[4/5] w-full bg-black sm:aspect-[3/4] lg:h-80 lg:aspect-auto">
                 <Image
                   src={siteConfig.profileImage}
                   alt={siteConfig.name}
@@ -90,35 +87,26 @@ export function About() {
                 <div className="mb-3 flex justify-center">
                   <BrandLogo size={56} />
                 </div>
-                <h3 className="font-heading text-xl font-bold sm:text-2xl">
+                <h3 className="font-heading text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
                   {siteConfig.hero.displayName}
                 </h3>
-                <p className="mt-1 text-sm text-purple-light">{siteConfig.roles[0]}</p>
+                <p className="mt-1 text-sm font-medium gold-accent-text">{siteConfig.roles[0]}</p>
 
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full glass px-3 py-1.5 text-xs text-slate-400">
-                    <MapPin className="h-3.5 w-3.5 text-purple-light" />
-                    {siteConfig.location}
-                  </span>
+                <div className="mt-3 flex items-center justify-center gap-1.5 text-xs theme-text-muted">
+                  <MapPin className="h-3.5 w-3.5 gold-accent-text" />
+                  <span>{siteConfig.location}</span>
                 </div>
 
-                <ul className="mt-5 flex flex-wrap justify-center gap-2" aria-label="Focus domains">
-                  {siteConfig.about.domains.map((domain) => (
-                    <li
-                      key={domain}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300"
-                    >
-                      {domain}
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-4 text-xs font-medium leading-relaxed theme-text-secondary">
+                  {siteConfig.about.domains.join(" · ")}
+                </p>
 
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <CVLink className="btn-primary !h-11 !px-4 text-sm">
+                  <CVLink className="btn-primary !h-10 !px-4 text-xs">
                     <Download className="h-4 w-4" />
                     Download CV
                   </CVLink>
-                  <a href="#contact" data-hire-flight className="btn-outline !h-11 !px-4 text-sm">
+                  <a href="#contact" data-hire-flight className="btn-outline !h-10 !px-4 text-xs">
                     <Handshake className="h-4 w-4" />
                     Hire me
                   </a>
@@ -131,15 +119,15 @@ export function About() {
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-8"
           >
             <GlassCard>
-              <p className="text-xs font-semibold uppercase tracking-widest text-purple-light">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] gold-accent-text">
                 My story
               </p>
               {siteConfig.about.story.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)} className="mt-4 leading-relaxed text-slate-400">
+                <p key={paragraph.slice(0, 24)} className="mt-4 text-[15px] leading-relaxed theme-text-secondary">
                   {paragraph}
                 </p>
               ))}
@@ -148,9 +136,9 @@ export function About() {
                 {highlights.map((item) => (
                   <li
                     key={item.label}
-                    className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.03] px-3 py-2.5 text-sm text-slate-300"
+                    className="flex items-center gap-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] px-3.5 py-3 text-sm font-medium text-[var(--text-primary)]"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-purple/15 text-purple-light">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F2CA46] text-black">
                       <item.icon className="h-4 w-4" />
                     </span>
                     {item.label}
@@ -164,11 +152,13 @@ export function About() {
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {pillars.map((item, i) => (
             <GlassCard key={item.title} delay={i * 0.08} className="group">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-purple/15 text-purple-light transition-colors group-hover:bg-purple group-hover:text-white">
-                <item.icon className="h-6 w-6" />
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] text-[var(--text-primary)] transition-colors group-hover:border-[#F2CA46] group-hover:bg-[#F2CA46] group-hover:text-black">
+                <item.icon className="h-5 w-5" />
               </div>
-              <h3 className="font-heading text-lg font-semibold">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">{item.text}</p>
+              <h3 className="font-heading text-lg font-semibold text-[var(--text-primary)]">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed theme-text-muted">{item.text}</p>
             </GlassCard>
           ))}
         </div>
@@ -176,26 +166,32 @@ export function About() {
         <div className="mt-12">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-purple-light">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] gold-accent-text">
                 Path
               </p>
-              <h3 className="mt-1 font-heading text-xl font-semibold">The journey so far</h3>
+              <h3 className="mt-1 font-heading text-xl font-bold text-[var(--text-primary)]">
+                The journey so far
+              </h3>
             </div>
             <a
               href="#education"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-purple-light hover:text-white"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold gold-accent-text transition-opacity hover:opacity-80"
             >
               Academic background
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
             {siteConfig.about.journey.map((step, i) => (
-              <GlassCard key={step.year} delay={i * 0.06} className="!p-4">
-                <span className="font-heading text-sm font-bold text-purple-light">{step.year}</span>
-                <h4 className="mt-2 font-heading text-sm font-semibold leading-snug">{step.title}</h4>
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">{step.place}</p>
+              <GlassCard key={step.year} delay={i * 0.05} className="!p-5">
+                <span className="font-mono text-sm font-bold tabular-nums gold-accent-text">
+                  {step.year}
+                </span>
+                <h4 className="mt-2 font-heading text-sm font-semibold leading-snug text-[var(--text-primary)]">
+                  {step.title}
+                </h4>
+                <p className="mt-1.5 text-xs leading-relaxed theme-text-muted">{step.place}</p>
               </GlassCard>
             ))}
           </div>

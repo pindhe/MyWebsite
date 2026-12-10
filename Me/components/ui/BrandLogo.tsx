@@ -19,14 +19,19 @@ export function BrandLogo({
 }: BrandLogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <Image
-        src={siteConfig.logo}
-        alt={siteConfig.shortName}
-        width={size}
-        height={size}
-        priority={priority}
-        className={cn("brand-logo", imgClassName)}
-      />
+      <span
+        className="brand-logo relative inline-flex shrink-0 items-center justify-center overflow-hidden"
+        style={{ width: size, height: size }}
+      >
+        <Image
+          src={siteConfig.logo}
+          alt={siteConfig.shortName}
+          width={size}
+          height={size}
+          priority={priority}
+          className={cn("h-full w-full scale-[1.55] object-contain", imgClassName)}
+        />
+      </span>
       {withName && (
         <span className="font-heading text-base font-bold tracking-tight sm:text-lg">
           {siteConfig.shortName}

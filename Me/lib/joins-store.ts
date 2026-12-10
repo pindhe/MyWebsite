@@ -1,8 +1,19 @@
-import { promises as fs } from "fs";
+import { existsSync, promises as fs } from "fs";
 import path from "path";
 
 const REDIS_KEY = encodeURIComponent("pindhe:joins");
-const FILE = path.join(process.cwd(), "data", "joins.json");
+
+function resolveJoinsFile(): string {
+  const localData = path.join(process.cwd(), "data", "joins.json");
+  if (existsSync(localData)) return localData;
+  const nestedData = path.join(process.cwd(), "Me", "data", "joins.json");
+  if (existsSync(nestedData)) return nestedData;
+  const parentData = path.resolve(process.cwd(), "..", "..", "data", "joins.json");
+  if (existsSync(parentData)) return parentData;
+  return localData;
+}
+
+const FILE = resolveJoinsFile();
 
 type FileStore = { count: number };
 
@@ -18,13 +29,17 @@ function redisAuth() {
 async function redisCommand(pathSuffix: string): Promise<string | number | null> {
   const redis = redisAuth();
   if (!redis) return null;
-  const res = await fetch(`${redis.url}/${pathSuffix}`, {
-    headers: { Authorization: `Bearer ${redis.token}` },
-    cache: "no-store",
-  });
-  if (!res.ok) return null;
-  const data = (await res.json()) as { result?: string | number | null };
-  return data.result ?? null;
+  try {
+    const res = await fetch(`${redis.url}/${pathSuffix}`, {
+      headers: { Authorization: `Bearer ${redis.token}` },
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { result?: string | number | null };
+    return data.result ?? null;
+  } catch {
+    return null;
+  }
 }
 
 async function readFileCount(): Promise<number> {
@@ -65,7 +80,7 @@ export async function getJoinCount(): Promise<number> {
 }
 
 async function addJoinCountInner(amount: number): Promise<number> {
-  const add = Math.min(10_000, Math.max(1, Math.floor(amount)));
+  const add = Math.min(100, Math.max(1, Math.floor(amount)));
   const redis = redisAuth();
 
   if (redis) {

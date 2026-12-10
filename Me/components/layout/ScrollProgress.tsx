@@ -24,7 +24,7 @@ export function ScrollProgress() {
 
   return (
     <div
-      className="fixed left-0 top-0 z-[100] h-0.5 bg-gradient-to-r from-purple via-purple-bright to-blue-400"
+      className="fixed left-0 top-0 z-[100] h-0.5 bg-[#F2CA46]"
       style={{ width: `${progress}%` }}
       role="progressbar"
       aria-valuenow={Math.round(progress)}

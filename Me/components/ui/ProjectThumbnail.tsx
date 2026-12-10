@@ -39,7 +39,7 @@ export function ProjectThumbnail({
     return (
       <div
         className={cn(
-          "relative overflow-hidden bg-surface-deep [&>svg]:h-full [&>svg]:w-full",
+          "relative overflow-hidden bg-[#111111] [&>svg]:h-full [&>svg]:w-full",
           className
         )}
         dangerouslySetInnerHTML={{
@@ -51,9 +51,9 @@ export function ProjectThumbnail({
   }
 
   return (
-    <div className={cn("relative overflow-hidden bg-surface-deep", className)}>
+    <div className={cn("relative overflow-hidden bg-[#111111]", className)}>
       {!loaded && (
-        <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-purple/20 via-surface-deep to-blue-500/10" />
+        <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#1A1A1A] via-[#111111] to-[#F2CA46]/10" />
       )}
       <Image
         src={src}

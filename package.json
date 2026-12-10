@@ -1,0 +1,16 @@
+{
+  "name": "mywebsite-workspace",
+  "private": true,
+  "workspaces": [
+    "Me"
+  ],
+  "scripts": {
+    "dev": "npm --prefix Me run dev",
+    "build": "npm --prefix Me run build",
+    "start": "npm --prefix Me run start",
+    "lint": "npm --prefix Me run lint"
+  },
+  "dependencies": {
+    "recharts": "^3.11.3"
+  }
+}

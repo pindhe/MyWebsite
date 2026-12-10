@@ -27,23 +27,24 @@ function getInitials(title: string): string {
 
 function getPalette(repo: string, category: ProjectItemCategory) {
   const seed = hashString(repo);
-  const baseHue: Record<ProjectItemCategory, number> = {
-    web: 262,
-    mobile: 198,
-    ai: 278,
-    ui: 312,
-    desktop: 28,
-    backend: 228,
+  const darkTones: Record<ProjectItemCategory, [string, string]> = {
+    webapp: ["#1A1A1A", "#050505"],
+    website: ["#151515", "#040404"],
+    web: ["#1A1A1A", "#050505"],
+    mobile: ["#171717", "#000000"],
+    ai: ["#1F1C14", "#0A0A0A"],
+    ui: ["#181818", "#050505"],
+    desktop: ["#141414", "#000000"],
+    backend: ["#111111", "#000000"],
   };
 
-  const hue1 = (baseHue[category] + (seed % 28) - 12 + 360) % 360;
-  const hue2 = (hue1 + 38) % 360;
+  const [bg1, bg2] = darkTones[category];
 
   return {
     seed,
-    bg1: `hsl(${hue1} 62% 38%)`,
-    bg2: `hsl(${hue2} 58% 22%)`,
-    glow: `hsl(${hue1} 90% 72%)`,
+    bg1,
+    bg2,
+    glow: "#F2CA46",
   };
 }
 
@@ -69,10 +70,10 @@ export function generateProjectArtSvg(input: ProjectArtInput): string {
 
   const chipMarkup = chips
     .map((chip, index) => {
-      const x = 64 + index * 118;
+      const x = 64 + index * 124;
       return `
-    <rect x="${x}" y="368" width="${Math.min(chip.length * 8 + 28, 108)}" height="30" rx="15" fill="rgba(255,255,255,0.12)"/>
-    <text x="${x + 16}" y="388" fill="rgba(255,255,255,0.88)" font-size="13" font-family="ui-sans-serif, system-ui">${escapeXml(chip)}</text>`;
+    <rect x="${x}" y="368" width="${Math.min(chip.length * 8 + 28, 114)}" height="30" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(242,202,70,0.35)" stroke-width="1"/>
+    <text x="${x + 14}" y="388" fill="#FFFFFF" font-size="13" font-family="ui-sans-serif, system-ui">${escapeXml(chip)}</text>`;
     })
     .join("");
 
@@ -83,18 +84,17 @@ export function generateProjectArtSvg(input: ProjectArtInput): string {
       <stop offset="100%" stop-color="${palette.bg2}"/>
     </linearGradient>
     <radialGradient id="${id}-orb" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${palette.glow}" stop-opacity="0.4"/>
+      <stop offset="0%" stop-color="${palette.glow}" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="${palette.glow}" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="800" height="480" fill="url(#${id}-bg)"/>
-  <circle cx="640" cy="90" r="180" fill="url(#${id}-orb)"/>
-  <circle cx="80" cy="420" r="150" fill="rgba(255,255,255,0.05)"/>
-  <rect x="64" y="64" width="88" height="88" rx="22" fill="rgba(255,255,255,0.14)"/>
-  <text x="108" y="120" text-anchor="middle" fill="white" font-size="32" font-weight="700" font-family="ui-sans-serif, system-ui">${escapeXml(initials || "EP")}</text>
-  <text x="64" y="200" fill="rgba(255,255,255,0.62)" font-size="13" letter-spacing="3.2" font-family="ui-sans-serif, system-ui">${escapeXml(category.toUpperCase())}</text>
-  <text x="64" y="248" fill="white" font-size="36" font-weight="700" font-family="ui-sans-serif, system-ui">${escapeXml(shortTitle(title))}</text>
-  <text x="64" y="286" fill="rgba(255,255,255,0.62)" font-size="16" font-family="ui-sans-serif, system-ui">${escapeXml(repo)} · ${escapeXml(language)}</text>
+  <circle cx="660" cy="90" r="190" fill="url(#${id}-orb)"/>
+  <rect x="64" y="64" width="84" height="84" rx="18" fill="#F2CA46"/>
+  <text x="106" y="118" text-anchor="middle" fill="#000000" font-size="30" font-weight="700" font-family="ui-sans-serif, system-ui">${escapeXml(initials || "EP")}</text>
+  <text x="64" y="198" fill="#F2CA46" font-size="13" letter-spacing="3.2" font-weight="600" font-family="ui-sans-serif, system-ui">${escapeXml(category.toUpperCase())}</text>
+  <text x="64" y="246" fill="#FFFFFF" font-size="36" font-weight="700" font-family="ui-sans-serif, system-ui">${escapeXml(shortTitle(title))}</text>
+  <text x="64" y="286" fill="#A3A3A3" font-size="16" font-family="ui-sans-serif, system-ui">${escapeXml(repo)} · ${escapeXml(language)}</text>
   ${chipMarkup}
 </svg>`;
 }

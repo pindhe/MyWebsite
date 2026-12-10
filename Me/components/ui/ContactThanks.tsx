@@ -3,16 +3,26 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { CheckCircle2, MessageCircle } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
-const SHOW_MS = 5500;
+const SHOW_MS = 6500;
 
 type ContactThanksProps = {
   open: boolean;
   onClose: () => void;
+  referenceId?: string;
+  delivered?: boolean;
+  whatsappUrl?: string;
 };
 
-export function ContactThanks({ open, onClose }: ContactThanksProps) {
+export function ContactThanks({
+  open,
+  onClose,
+  referenceId,
+  delivered = true,
+  whatsappUrl,
+}: ContactThanksProps) {
   const [mounted, setMounted] = useState(false);
   const [playKey, setPlayKey] = useState(0);
 
@@ -65,6 +75,7 @@ export function ContactThanks({ open, onClose }: ContactThanksProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 10 }}
             transition={{ type: "spring", stiffness: 240, damping: 20 }}
+            onClick={(e) => e.stopPropagation()}
           >
             <BrandLogo size={56} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -75,10 +86,39 @@ export function ContactThanks({ open, onClose }: ContactThanksProps) {
               className="contact-thanks-anim"
             />
             <h2 id="contact-thanks-title" className="contact-thanks-title">
-              Thank you for contacting me
+              {delivered ? "Message sent successfully" : "Message saved & ready"}
             </h2>
-            <p className="contact-thanks-sub">I&apos;ll answer you quickly — your message is on its way.</p>
-            <p className="contact-thanks-hint">Tap anywhere to close</p>
+            <p className="contact-thanks-sub">
+              {delivered
+                ? "Your message has been delivered — I will reply within 24 hours."
+                : "Your inquiry was recorded safely. You can also send it directly via WhatsApp for an instant reply."}
+            </p>
+            {referenceId && (
+              <p className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[#F2CA46]/40 bg-black/60 px-3 py-1.5 font-mono text-xs font-semibold text-[#F2CA46]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#16A34A]" />
+                Ref: {referenceId}
+              </p>
+            )}
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              {whatsappUrl && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary !h-10 text-xs"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Continue on WhatsApp
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className="btn-dark !h-10 text-xs"
+              >
+                Done
+              </button>
+            </div>
           </motion.div>
         </motion.div>
       )}

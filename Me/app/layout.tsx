@@ -5,8 +5,8 @@ import "./globals.css";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#050816" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f4fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   alternates: { canonical: siteConfig.url },
-  icons: { icon: "/logo.jpg", apple: "/logo.jpg" },
+  icons: { icon: "/icon.jpg", shortcut: "/logo1.jpg", apple: "/apple-icon.jpg" },
 };
 
 const jsonLd = {
@@ -79,7 +79,7 @@ const themeScript = `
     document.documentElement.dataset.theme=t;
     document.documentElement.style.colorScheme=t;
     var m=document.querySelector('meta[name="theme-color"]');
-    if(m) m.setAttribute('content', t==='dark'?'#050816':'#f6f4fb');
+    if(m) m.setAttribute('content', t==='dark'?'#111111':'#FFFFFF');
   } catch(e) { document.documentElement.classList.add('dark'); }
 })();
 `;
@@ -92,7 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
           rel="stylesheet"
         />
         <script

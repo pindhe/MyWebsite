@@ -30,14 +30,14 @@ export function ThemeToggle() {
       <Sun
         className={cn(
           "pointer-events-none absolute left-2.5 h-4 w-4 transition-opacity duration-200",
-          isDark ? "opacity-35 text-amber-300" : "opacity-0"
+          isDark ? "opacity-45 text-[#F2CA46]" : "opacity-0"
         )}
         aria-hidden
       />
       <Moon
         className={cn(
           "pointer-events-none absolute right-2.5 h-4 w-4 transition-opacity duration-200",
-          isDark ? "opacity-0" : "opacity-40 text-slate-500"
+          isDark ? "opacity-0" : "opacity-50 text-[#777777]"
         )}
         aria-hidden
       />
